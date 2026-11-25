@@ -24,6 +24,7 @@ import eu.jpereira.trainings.designpatterns.structural.facade.model.Book;
 import eu.jpereira.trainings.designpatterns.structural.facade.model.Customer;
 import eu.jpereira.trainings.designpatterns.structural.facade.model.DispatchReceipt;
 import eu.jpereira.trainings.designpatterns.structural.facade.model.Order;
+import eu.jpereira.trainings.designpatterns.structural.facade.DefaultBookstoreFacade;
 
 /**
  * @author windows
@@ -62,15 +63,14 @@ public class BookStoreFacadeTest extends AbstractClientTest {
 	/**
 	 * @return
 	 */
+
 	protected BookstoreFacade createFacade() {
-		// TODO: Implement the interface bookstoreFacade and set the
-		// dependencies. We're using mocks, so you'll have to set the mocks as
-		// dependencies of the facade
-		// Example:
-		// impl.setCustomerService(customerService)
-		// impl.setWarehouseService(wharehouseService)
-		// ...
-		// Return an instance of your facade implementation
-		return null;
+		DefaultBookstoreFacade impl = new DefaultBookstoreFacade();
+		impl.setBookService(bookService);
+		impl.setCustomerService(customerService);
+		impl.setOrderingService(orderingService);
+		impl.setWarehouseService(warehouseService);
+		impl.setCustomerNotificationService(customerNotificationService);
+		return impl;
 	}
 }
