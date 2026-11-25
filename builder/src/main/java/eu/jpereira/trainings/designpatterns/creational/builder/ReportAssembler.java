@@ -29,4 +29,4 @@ public class ReportAssembler {
 		}
 		return new Report();
 	}
-}
+}// Zadanie 2: Builder

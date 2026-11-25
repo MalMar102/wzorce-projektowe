@@ -45,4 +45,4 @@ public class JSONReportBodyBuilder implements ReportBodyBuilder {
 		reportBody.addContent("]}");
 		return reportBody;
 	}
-}
+}// Zadanie 2: Builder

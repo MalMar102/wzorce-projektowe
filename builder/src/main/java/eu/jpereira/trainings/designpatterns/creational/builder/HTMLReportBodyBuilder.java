@@ -41,4 +41,4 @@ public class HTMLReportBodyBuilder implements ReportBodyBuilder {
 		reportBody.putContent("</items>");
 		return reportBody;
 	}
-}
+}// Zadanie 2: Builder

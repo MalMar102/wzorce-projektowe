@@ -7,4 +7,4 @@ import eu.jpereira.trainings.designpatterns.creational.builder.model.SaleEntry;
 public interface ReportBodyBuilder {
 	ReportBodyBuilder setSaleEntry(SaleEntry saleEntry);
 	ReportBody getReportBody();
-}
+}// Zadanie 2: Builder

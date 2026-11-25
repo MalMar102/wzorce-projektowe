@@ -42,4 +42,4 @@ public class XMLReportBodyBuilder implements ReportBodyBuilder {
 		reportBody.putContent("</items></sale>");
 		return reportBody;
 	}
-}
+}// Zadanie 2: Builder
