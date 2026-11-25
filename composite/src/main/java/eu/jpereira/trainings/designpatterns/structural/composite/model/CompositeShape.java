@@ -1,27 +1,8 @@
-/**
- * Copyright 2011 Joao Miguel Pereira
- *
- *  Licensed under the Apache License, Version 2.0 (the "License");
- *  you may not use this file except in compliance with the License.
- *  You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- *  Unless required by applicable law or agreed to in writing, software
- *  distributed under the License is distributed on an "AS IS" BASIS,
- *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- *  See the License for the specific language governing permissions and
- *  limitations under the License.
- */
 package eu.jpereira.trainings.designpatterns.structural.composite.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
-
-/**
- * @author Joao Pereira
- * 
- */
 public abstract class CompositeShape extends Shape {
 
 	List<Shape> shapes;
@@ -30,75 +11,52 @@ public abstract class CompositeShape extends Shape {
 		this.shapes = createShapesList();
 	}
 
-	/**
-	 * Remove a shape from this shape childrens
-	 * 
-	 * @param shape
-	 *            the shape to remove
-	 * @return true if the shape was present and was removed, false if the shape
-	 *         was not present
-	 */
+	// ZMIANA: Usuwanie kształtu z listy dzieci
 	public boolean removeShape(Shape shape) {
-		// TODO: implement
-		return false;
-
+		return this.shapes.remove(shape);
 	}
 
-	/**
-	 * Return the total shapes count in case this is a composite
-	 * 
-	 * @return the total count of shapes if the shape is composite. -1 otherwise
-	 */
+	// ZMIANA: Liczba kształtów w kompozycie
 	public int getShapeCount() {
-		// TODO: implement
-		return 0;
-
+		return this.shapes.size();
 	}
 
-	/**
-	 * Add a shape to this shape.
-	 * 
-	 * @param shape
-	 *            The shape to add
-	 * @throws ShapeDoesNotSupportChildren
-	 *             if this shape is not a composite
-	 */
+	// ZMIANA: Dodawanie kształtu do listy dzieci
 	public void addShape(Shape shape) {
-		// TODO: Implement
+		this.shapes.add(shape);
 	}
 
+	// ZMIANA: Zwracanie listy dzieci
 	public List<Shape> getShapes() {
-		// TODO: Implement
-		return null;
-
+		return this.shapes;
 	}
 
-	/**
-	 * @param circle
-	 * @return
-	 */
-	public List<Shape> getShapesByType(ShapeType circle) {
-		return null;
-		// TODO: Implement
+	// ZMIANA: Filtrowanie dzieci po typie (np. tylko koła)
+	public List<Shape> getShapesByType(ShapeType type) {
+		List<Shape> result = new ArrayList<Shape>();
+		for (Shape shape : this.shapes) {
+			if (shape.getType() == type) {
+				result.add(shape);
+			}
+		}
+		return result;
 	}
 
-	/**
-	 * Return all shapes that are leafs in the tree
-	 * 
-	 * @return
-	 */
+	// ZMIANA: Zwracanie wszystkich liści (kształtów, które nie są kompozytami) w drzewie
 	public List<Shape> getLeafShapes() {
-		// TODO: Implement
-		return null;
+		List<Shape> leafs = new ArrayList<Shape>();
+		for (Shape shape : this.shapes) {
+			if (shape.asComposite() == null) {
+				leafs.add(shape);
+			} else {
+				leafs.addAll(shape.asComposite().getLeafShapes());
+			}
+		}
+		return leafs;
 	}
 
-	/**
-	 * Factory method for the list of children of this shape
-	 * 
-	 * @return
-	 */
+	// ZMIANA: Metoda wytwórcza tworząca pustą listę kształtów
 	protected List<Shape> createShapesList() {
-		return null;
-		// TODO: Implement
+		return new ArrayList<Shape>();
 	}
 }
