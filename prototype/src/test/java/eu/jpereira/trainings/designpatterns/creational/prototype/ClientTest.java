@@ -73,4 +73,31 @@ public class ClientTest {
 		assertEquals(8, parts.size());
 		 
 	}
+
+	// ZMIANA: Test weryfikujący głębokie klonowanie pojazdu
+	@Test
+	public void testCloneVehicle() throws Exception {
+		Client client = new Client();
+
+		Properties tiresProps = new Properties();
+		tiresProps.put(VehiclePartPropertiesEnumeration.SIZE, 10);
+
+		Properties shellProps = new Properties();
+		shellProps.put(VehiclePartPropertiesEnumeration.COLOR, "blue");
+
+		Vehicle original = client.vehicleBuilder()
+				.createVehicle()
+				.with(new Tire(tiresProps)).times(4)
+				.with(new Shell(shellProps)).times(1)
+				.packIt();
+
+		Vehicle cloned = (Vehicle) original.clone();
+
+		assertNotSame(original, cloned);
+		assertEquals(original.countParts(), cloned.countParts());
+		assertNotSame(
+				original.getParts(VehiclePartEnumeration.SHELL).get(0),
+				cloned.getParts(VehiclePartEnumeration.SHELL).get(0)
+		);
+	}
 }

@@ -68,10 +68,18 @@ public class Vehicle implements Cloneable {
 		return match;
 	}
 
+	// ZMIANA: Głęboka kopia pojazdu — nowa lista oraz sklonowane wszystkie części
 	@Override
 	public Object clone() throws CloneNotSupportedException {
-		//TODO: Implement clone
-		return super.clone();
+		Vehicle cloned = (Vehicle) super.clone();
+		if (this.parts != null) {
+			List<VehiclePart> clonedParts = new ArrayList<VehiclePart>();
+			for (VehiclePart part : this.parts) {
+				clonedParts.add(part.clone());
+			}
+			cloned.setParts(clonedParts);
+		}
+		return cloned;
 	}
 	
 	
