@@ -84,4 +84,21 @@ public class SocialChannelDecortatorIntegrationTest extends AbstractSocialChanne
 		TestSpySocialChannel spyChannel = (TestSpySocialChannel) builder.buildChannel(props);
 		assertEquals("this is a message http://jp...", spyChannel.lastMessagePublished());
 	}
+	// ZMIANA: Test łączenia 3 dekoratorów w łańcuch (WordCensor + MessageTruncator + URLAppender)
+	@Test
+	public void testChainThreeDecorators() {
+		SocialChannelBuilder builder = createTestSpySocialChannelBuilder();
+		SocialChannelProperties props = new SocialChannelProperties()
+				.putProperty(SocialChannelPropertyKey.NAME, TestSpySocialChannel.NAME);
+
+		SocialChannel channel = builder
+				.with(new WordCensor("message"))
+				.with(new MessageTruncator(15))
+				.with(new URLAppender("http://jpereira.eu"))
+				.getDecoratedChannel(props);
+
+		channel.deliverMessage("this is a message for you");
+		TestSpySocialChannel spyChannel = (TestSpySocialChannel) builder.buildChannel(props);
+		assertEquals("this is a ##... http://jpereira.eu", spyChannel.lastMessagePublished());
+	}
 }
