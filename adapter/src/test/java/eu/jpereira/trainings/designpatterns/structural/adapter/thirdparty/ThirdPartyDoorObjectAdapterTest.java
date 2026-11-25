@@ -36,3 +36,4 @@ public class ThirdPartyDoorObjectAdapterTest extends DoorTest{
 		return ThirdPartyDoor.DEFAULT_CODE;
 	}
 }
+// Zadanie 1: Adapter

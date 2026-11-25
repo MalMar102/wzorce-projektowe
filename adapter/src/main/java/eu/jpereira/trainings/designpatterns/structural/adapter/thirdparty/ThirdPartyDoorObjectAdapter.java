@@ -77,4 +77,4 @@ public class ThirdPartyDoorObjectAdapter implements Door {
 			return false;
 		}
 	}
-}
+}// Zadanie 1: Adapter
