@@ -25,6 +25,7 @@ import eu.jpereira.trainings.designpatterns.behavioral.strategy.appliance.Toaste
 import eu.jpereira.trainings.designpatterns.behavioral.strategy.appliance.state.ApplianceState;
 
 import static org.mockito.Mockito.*;
+import static org.junit.Assert.assertFalse;
 
 /**
  * @author jpereira
@@ -54,5 +55,24 @@ public class CommunicationStrategyTest {
 		
 		return new Toaster(state, strategy);
 		
+	}
+
+	@Test
+	public void testInterchangeableStrategies() throws ApplianceCommunicationException {
+		WiFiCommunicationStrategy wifi = new WiFiCommunicationStrategy();
+		Appliance wifiToaster = createAppliance(ApplianceState.OFF, wifi);
+		wifiToaster.turnOn();
+
+		assertEquals(ApplianceState.ON, wifiToaster.getState());
+		assertEquals(1, wifi.getRequestsSent());
+		assertFalse(wifi.isConnected());
+
+		BluetoothCommunicationStrategy bluetooth = new BluetoothCommunicationStrategy();
+		Appliance btToaster = createAppliance(ApplianceState.OFF, bluetooth);
+		btToaster.turnOn();
+
+		assertEquals(ApplianceState.ON, btToaster.getState());
+		assertEquals(1, bluetooth.getRequestsSent());
+		assertFalse(bluetooth.isConnected());
 	}
 }
